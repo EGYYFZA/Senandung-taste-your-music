@@ -18,6 +18,8 @@ Senandung adalah pemutar web untuk musik independen Indonesia. Mulai dari *Suara
 
 Playlist dan lagu yang disukai tersimpan di browser perangkat yang digunakan. Menghapus data situs juga menghapus koleksi pribadi pada perangkat tersebut.
 
+Koleksi MALIQ & D’Essentials, Hindia, dan Perunggu dapat disimpan sebagai playlist. Saat YouTube membatasi video dalam antrean, pemutar mencoba lagu berikutnya. Untuk lagu yang dipilih langsung, pendengar dapat memutar cuplikan Apple Music jika tersedia atau memilih file audio sendiri. File tersebut diputar di perangkat dan perlu dipilih lagi setelah halaman dimuat ulang.
+
 ## Menjalankan secara lokal
 
 Gunakan **Node.js 24** dan **npm**. Dari direktori proyek, pasang dependensi dengan `npm ci --ignore-scripts`.

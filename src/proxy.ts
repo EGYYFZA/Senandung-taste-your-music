@@ -24,7 +24,8 @@ export function proxy(request: NextRequest) {
     if (
       request.method === "GET" &&
       request.headers.get("accept")?.includes("text/html") &&
-      ["/", "/library", "/search", "/credits", "/design"].includes(request.nextUrl.pathname)
+      (["/", "/library", "/search", "/credits", "/design"].includes(request.nextUrl.pathname) ||
+        /^\/(?:album|playlist)\/[\w-]{1,64}$/.test(request.nextUrl.pathname))
     ) {
       const login = new URL("/login", request.url);
       if (request.nextUrl.pathname !== "/")

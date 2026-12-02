@@ -7,6 +7,7 @@ import { SaveTrack } from "@/features/library/save-track";
 import { usePlayer } from "@/features/player/player-provider";
 import { providerName } from "./audio-tracks";
 import { formatDuration } from "./catalog-utils";
+import { TrackPreviewButton } from "./track-preview-button";
 import type { MusicCollection, Track } from "./types";
 
 export function TrackList({
@@ -85,7 +86,8 @@ export function TrackList({
               <span className="track-duration">
                 <span className="sr-only">Durasi </span>
                 {formatDuration(track.durationSeconds)}
-                {track.provider && <SaveTrack track={track} />}
+                {track.youtubeId && <TrackPreviewButton track={track} />}
+                {(track.provider || track.youtubeId) && <SaveTrack track={track} />}
               </span>
             </li>
           );

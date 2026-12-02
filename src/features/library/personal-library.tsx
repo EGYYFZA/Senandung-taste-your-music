@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Artwork } from "@/components/ui/artwork";
 import { libraryTrackId } from "@/features/catalog/audio-tracks";
 import { PlayButton } from "@/features/catalog/play-button";
+import { TrackPreviewButton } from "@/features/catalog/track-preview-button";
 import type { Track } from "@/features/catalog/types";
 import {
   emptyLibrary,
@@ -77,7 +78,11 @@ export function PersonalLibrary({ tracks: curatedTracks }: { tracks: Track[] }) 
     }
   }
 
-  const tracks = [...curatedTracks, ...(library.tracks ?? [])];
+  const savedTracks = library.tracks ?? [];
+  const tracks = [
+    ...savedTracks,
+    ...curatedTracks.filter((track) => !savedTracks.some((saved) => saved.id === track.id)),
+  ];
 
   function removeSavedTrack(track: Track) {
     if (
@@ -112,6 +117,7 @@ export function PersonalLibrary({ tracks: curatedTracks }: { tracks: Track[] }) 
               ) : (
                 <span className="personal-track-name">{`Lagu belum tersedia di katalog (${id})`}</span>
               )}
+              {track?.youtubeId && <TrackPreviewButton track={track} />}
               {track && (
                 <PlayButton
                   tracks={queue}
@@ -193,16 +199,17 @@ export function PersonalLibrary({ tracks: curatedTracks }: { tracks: Track[] }) 
       <section className="design-panel" aria-labelledby="saved-heading">
         <h3 id="saved-heading">Lagu tersimpan</h3>
         <YoutubeImport disabled={!ready} />
-        {!tracks.length && (
+        {!savedTracks.length && (
           <p className="preview-note">
             Cari lagu, lalu tekan + untuk menyimpannya atau menambahkannya ke playlist.
           </p>
         )}
         <ul className="personal-tracks">
-          {tracks.map((track) => (
+          {savedTracks.map((track) => (
             <li key={libraryTrackId(track)}>
               <SongDetails track={track} />
               <PlayButton tracks={[track]} label={`Putar simpanan ${track.title}`} />
+              {track.youtubeId && <TrackPreviewButton track={track} />}
               <button
                 type="button"
                 className="button button--secondary"

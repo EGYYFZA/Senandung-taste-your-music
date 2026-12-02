@@ -9,12 +9,15 @@ export function MusicCatalog({
   query = "",
   provider = "all",
   layout = "list",
+  artistTracks = [],
 }: {
   query?: string;
   provider?: string;
   layout?: "list" | "shelf";
+  artistTracks?: Track[];
 }) {
-  const [tracks, setTracks] = useState<Track[]>([]);
+  const [audioTracks, setTracks] = useState<Track[]>([]);
+  const tracks = [...artistTracks, ...audioTracks];
   const [messages, setMessages] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [request, setRequest] = useState({ providers: provider, offset: 0 });

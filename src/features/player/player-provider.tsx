@@ -12,9 +12,16 @@ import {
   useState,
 } from "react";
 import YouTube, { type YouTubeEvent, type YouTubePlayer, type YouTubeProps } from "react-youtube";
+import { artistPreviewUrl } from "@/features/catalog/artist-preview";
 import { parseAudioTrack } from "@/features/catalog/audio-tracks";
 import type { Track } from "@/features/catalog/types";
-import { nextQueueIndex, previousQueueIndex, type RepeatMode, youtubeErrorMessage } from "./queue";
+import {
+  nextAvailableIndex,
+  nextQueueIndex,
+  previousQueueIndex,
+  type RepeatMode,
+  youtubeErrorMessage,
+} from "./queue";
 
 export type PlayerStatus = "idle" | "loading" | "playing" | "paused" | "error";
 
@@ -22,6 +29,8 @@ type PlayerContextValue = {
   currentTrack: Track | null;
   status: PlayerStatus;
   error: string | null;
+  playbackNotice: string;
+  openPreview: (track: Track) => void;
   currentTime: number;
   duration: number;
   volume: number;
@@ -68,6 +77,19 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const [queueIndex, setQueueIndex] = useState(0);
   const [status, setStatus] = useState<PlayerStatus>("idle");
   const [error, setError] = useState<string | null>(null);
+  const [playbackNotice, setPlaybackNotice] = useState("");
+  const [preview, setPreview] = useState<{ title: string; url: string } | null>(null);
+  const previewDialog = useRef<HTMLDialogElement>(null);
+  const autoSkip = useRef(false);
+  const blocked = useRef(new Set<string>());
+  const [files] = useState(() => new Map<string, { url: string; name: string }>());
+  useEffect(
+    () => () => {
+      for (const file of files.values()) URL.revokeObjectURL(file.url);
+      files.clear();
+    },
+    [files],
+  );
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [volume, updateVolume] = useState(0.7);
@@ -88,6 +110,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const history = useRef<number[]>([]);
   const time = useRef(0);
   const currentTrack = queue[queueIndex] ?? null;
+  const localFile = currentTrack ? files.get(currentTrack.id) : undefined;
   const canGoNext = nextQueueIndex(queue.length, queueIndex, repeat, shuffle, false, 0) !== null;
   const opts = useMemo<YouTubeProps["opts"]>(
     () => ({
@@ -150,12 +173,13 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       const track = selection.current.queue[index];
       if (!track) return;
       const previousId = selection.current.videoId;
+      if (track.youtubeId !== previousId) player.current = null;
       if (recordHistory && preferences.current.shuffle && selection.current.index !== index)
         history.current.push(selection.current.index);
       selection.current = {
         ...selection.current,
         index,
-        videoId: track.youtubeId ?? "",
+        videoId: files.has(track.id) ? "" : (track.youtubeId ?? ""),
         generation: selection.current.generation + 1,
       };
       setQueueIndex(index);
@@ -164,7 +188,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       setDuration(track.durationSeconds);
       setError(null);
       setStatus("loading");
-      if (track.provider) {
+      if (track.provider || files.has(track.id)) {
         player.current = null;
         setEmbedAttempt((attempt) => attempt + 1);
         return;
@@ -179,11 +203,12 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
           await target.playVideo();
         });
     },
-    [command, fail],
+    [command, fail, files],
   );
 
   const playTracks = useCallback(
-    (tracks: Track[], startIndex = 0) => {
+    (tracks: Track[], selectedIndex?: number) => {
+      const startIndex = selectedIndex ?? 0;
       if (!tracks.length) return;
       if (
         !tracks.every((track) =>
@@ -199,6 +224,9 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
         return;
       }
       const nextQueue = [...tracks];
+      autoSkip.current = selectedIndex === undefined && tracks.length > 1;
+      blocked.current.clear();
+      setPlaybackNotice("");
       selection.current.queue = nextQueue;
       history.current = [];
       setQueue(nextQueue);
@@ -217,8 +245,10 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
         preferences.current.shuffle,
         ended,
       );
-      if (nextIndex !== null) selectIndex(nextIndex);
-      else if (ended) setStatus("paused");
+      if (nextIndex !== null) {
+        autoSkip.current = true;
+        selectIndex(nextIndex);
+      } else if (ended) setStatus("paused");
     },
     [selectIndex],
   );
@@ -252,7 +282,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
 
   const retryPlayback = useCallback(() => {
     const active = selection.current;
-    if (active.queue[active.index]?.provider) {
+    if (active.queue[active.index]?.provider || files.has(active.queue[active.index]?.id)) {
       selectIndex(active.index, false);
       return;
     }
@@ -265,7 +295,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       return;
     }
     command((target) => target.loadVideoById(active.videoId));
-  }, [command, selectIndex]);
+  }, [command, selectIndex, files]);
 
   const togglePlayback = useCallback(() => {
     if (status === "error") {
@@ -325,16 +355,19 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
 
   const onReady = useCallback(
     (event: YouTubeEvent<unknown>) => {
+      if (!selection.current.videoId || selection.current.videoId !== currentTrack?.youtubeId)
+        return;
       player.current = event.target;
       if (window.matchMedia("(max-width: 1279px) and (max-height: 720px)").matches)
         document.querySelector(".youtube-panel")?.scrollIntoView({ block: "start" });
       command(async (target) => {
         await target.setVolume(Math.round(preferences.current.volume * 100));
         if (preferences.current.muted) await target.mute();
-        await target.playVideo();
+        if (previewDialog.current?.open) await target.pauseVideo();
+        else await target.playVideo();
       });
     },
-    [command],
+    [command, currentTrack?.youtubeId],
   );
 
   const onStateChange = useCallback(
@@ -345,9 +378,14 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
         .then((matches) => {
           if (!matches || generation !== selection.current.generation) return;
           if (event.data === 1) {
+            if (previewDialog.current?.open) {
+              void event.target.pauseVideo();
+              return;
+            }
             setStatus("playing");
             setError(null);
-          } else if (event.data === 2 || event.data === 5 || event.data === -1) setStatus("paused");
+          } else if (event.data === 2 || event.data === 5 || event.data === -1)
+            setStatus((state) => (state === "error" ? state : "paused"));
           else if (event.data === 3) setStatus("loading");
           else if (event.data === 0) advance(true);
         })
@@ -363,21 +401,72 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     (event: YouTubeEvent<number>) => {
       const expected = selection.current.videoId;
       const generation = selection.current.generation;
+      if (!expected || expected !== currentTrack?.youtubeId) return;
+      const handle = () => {
+        if (generation !== selection.current.generation) return;
+        if (
+          [100, 101, 150].includes(event.data) &&
+          autoSkip.current &&
+          !previewDialog.current?.open
+        ) {
+          const active = selection.current;
+          const track = active.queue[active.index];
+          blocked.current.add(track.id);
+          const nextIndex = nextAvailableIndex(
+            active.queue,
+            active.index,
+            blocked.current,
+            preferences.current.repeat === "all" || preferences.current.shuffle,
+          );
+          if (nextIndex !== null) {
+            setPlaybackNotice(`“${track.title}” dilewati karena video tidak tersedia di pemutar.`);
+            selectIndex(nextIndex);
+            return;
+          }
+          autoSkip.current = false;
+          setPlaybackNotice("Antrean berhenti. Semua lagu yang tersisa sudah dicoba.");
+        }
+        fail(`${youtubeErrorMessage(event.data)} (YouTube ${event.data})`);
+      };
       void matchesVideo(event.target, expected, true)
         .then((matches) => {
-          if (matches && generation === selection.current.generation)
-            fail(`${youtubeErrorMessage(event.data)} (YouTube ${event.data})`);
+          if (matches) handle();
         })
-        .catch(() => {
-          if (generation === selection.current.generation)
-            fail(`${youtubeErrorMessage(event.data)} (YouTube ${event.data})`);
-        });
+        .catch(handle);
     },
-    [fail],
+    [fail, selectIndex, currentTrack?.youtubeId],
   );
 
+  function openPreview(track: Track) {
+    const url = artistPreviewUrl(track.youtubeId);
+    if (!url) return;
+    setPreview({ title: track.title, url });
+    previewDialog.current?.showModal();
+    audio.current?.pause();
+    command((target) => target.pauseVideo());
+  }
+
+  function chooseFile(track: Track, file: File | null) {
+    if (selection.current.queue[selection.current.index]?.id !== track.id) return;
+    const previous = files.get(track.id);
+    if (file) {
+      if (
+        !file.size ||
+        !(file.type.startsWith("audio/") || /\.(mp3|m4a|aac|ogg|opus|wav|flac)$/i.test(file.name))
+      ) {
+        setPlaybackNotice("Pilih berkas audio yang bisa dimainkan browser.");
+        return;
+      }
+      files.set(track.id, { url: URL.createObjectURL(file), name: file.name });
+    } else files.delete(track.id);
+    if (previous) URL.revokeObjectURL(previous.url);
+    setPlaybackNotice("");
+    autoSkip.current = false;
+    selectIndex(selection.current.index, false);
+  }
+
   useEffect(() => {
-    if (!currentTrack || currentTrack.provider) return;
+    if (!currentTrack || currentTrack.provider || localFile) return;
     let cancelled = false;
     let polling = false;
     const interval = window.setInterval(async () => {
@@ -417,7 +506,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       cancelled = true;
       window.clearInterval(interval);
     };
-  }, [currentTrack, fail]);
+  }, [currentTrack, localFile, fail]);
 
   useEffect(() => {
     if (status !== "loading" || !currentTrack) return;
@@ -444,6 +533,8 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     currentTrack,
     status,
     error,
+    playbackNotice,
+    openPreview,
     currentTime,
     duration,
     volume,
@@ -470,13 +561,44 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   return (
     <PlayerContext.Provider value={value}>
       {children}
-      {currentTrack?.provider && (
+      <dialog
+        ref={previewDialog}
+        className="save-dialog preview-dialog"
+        aria-label={preview?.title ?? "Cuplikan Apple Music"}
+        onClose={() => setPreview(null)}
+      >
+        {preview && (
+          <>
+            <div className="section-heading">
+              <h2>{preview.title}</h2>
+              <button
+                className="button button--secondary"
+                type="button"
+                onClick={() => previewDialog.current?.close()}
+              >
+                Tutup
+              </button>
+            </div>
+            <p className="preview-note">Cuplikan resmi Apple Music. Tekan putar di bawah.</p>
+            <iframe
+              title={`Cuplikan ${preview.title}`}
+              src={preview.url}
+              allow="autoplay; encrypted-media"
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          </>
+        )}
+      </dialog>
+      {currentTrack && (currentTrack.provider || localFile) && (
         <section className="audio-status" aria-label="Status audio">
           {/* biome-ignore lint/a11y/useMediaCaption: Providers do not supply caption files; no fabricated captions. */}
           <audio
             key={`${currentTrack.id}:${embedAttempt}`}
             ref={attachAudio}
-            src={`/api/music/stream?provider=${currentTrack.provider}&id=${currentTrack.providerId}`}
+            src={
+              localFile?.url ??
+              `/api/music/stream?provider=${currentTrack.provider}&id=${currentTrack.providerId}`
+            }
             preload="metadata"
             onPlaying={() => {
               setStatus("playing");
@@ -497,7 +619,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
               if (Number.isFinite(value) && value > 0) setDuration(value);
             }}
           />
-          {error && (
+          {error && !localFile && (
             <div className="player-error" role="alert">
               <p>{error}</p>
               <button type="button" onClick={retryPlayback}>
@@ -524,21 +646,26 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
               </a>
             )}
           </div>
-          <YouTube
-            key={embedAttempt}
-            videoId={currentTrack.youtubeId}
-            opts={opts}
-            className="youtube-embed"
-            title={`${currentTrack.title} - video YouTube`}
-            onReady={onReady}
-            onStateChange={onStateChange}
-            onError={onError}
-          />
-          <p className="youtube-caption-note">
-            {currentTrack.lyricVideo ? "Video ini menyertakan lirik. " : ""}
-            CC/subtitel mengikuti ketersediaan dan kontrol YouTube.
-          </p>
-          {status === "paused" && currentTime === 0 && !error && (
+          {!localFile && (
+            <YouTube
+              key={`${currentTrack.id}:${embedAttempt}`}
+              videoId={currentTrack.youtubeId}
+              opts={opts}
+              className="youtube-embed"
+              title={`${currentTrack.title} - video YouTube`}
+              onReady={onReady}
+              onStateChange={onStateChange}
+              onError={onError}
+            />
+          )}
+          {localFile && <p>Memutar file perangkat: {localFile.name}</p>}
+          {!localFile && (
+            <p className="youtube-caption-note">
+              {currentTrack.lyricVideo ? "Video ini menyertakan lirik. " : ""}
+              CC/subtitel mengikuti ketersediaan dan kontrol YouTube.
+            </p>
+          )}
+          {status === "paused" && currentTime === 0 && !error && !localFile && (
             <p className="youtube-caption-note">
               Tekan Putar pada video jika browser membatasi pemutaran otomatis.
             </p>
@@ -554,12 +681,47 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
               </button>
             </div>
           )}
-          <p className="youtube-privacy">
-            Pemutaran memakai YouTube dan dapat menampilkan iklan.{" "}
-            <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">
-              Privasi Google
-            </a>
-          </p>
+          <div className="playback-alternatives" key={currentTrack.id}>
+            {artistPreviewUrl(currentTrack.youtubeId) && (
+              <button
+                type="button"
+                className="button button--secondary"
+                onClick={() => openPreview(currentTrack)}
+              >
+                Dengar cuplikan Apple Music
+              </button>
+            )}
+            <label>
+              Putar file audio lagu ini dari perangkat
+              <input
+                type="file"
+                accept="audio/*,.m4a,.flac,.opus"
+                onChange={(event) => {
+                  const file = event.currentTarget.files?.[0];
+                  if (file) chooseFile(currentTrack, file);
+                  event.currentTarget.value = "";
+                }}
+              />
+            </label>
+            <small>File dimainkan di tab ini sampai halaman dimuat ulang.</small>
+            {localFile && (
+              <button
+                type="button"
+                className="text-link"
+                onClick={() => chooseFile(currentTrack, null)}
+              >
+                Kembali ke YouTube
+              </button>
+            )}
+          </div>
+          {!localFile && (
+            <p className="youtube-privacy">
+              Pemutaran memakai YouTube dan dapat menampilkan iklan.{" "}
+              <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">
+                Privasi Google
+              </a>
+            </p>
+          )}
         </section>
       )}
     </PlayerContext.Provider>

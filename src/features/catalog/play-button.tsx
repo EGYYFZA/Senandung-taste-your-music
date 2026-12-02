@@ -8,7 +8,7 @@ export function PlayButton({
   tracks,
   label = "Putar",
   compact = false,
-  startIndex = 0,
+  startIndex,
 }: {
   tracks: Track[];
   label?: string;
@@ -16,7 +16,8 @@ export function PlayButton({
   startIndex?: number;
 }) {
   const player = usePlayer();
-  const playing = player.status === "playing" && tracks[startIndex]?.id === player.currentTrack?.id;
+  const playing =
+    player.status === "playing" && tracks[startIndex ?? 0]?.id === player.currentTrack?.id;
   return (
     <button
       type="button"

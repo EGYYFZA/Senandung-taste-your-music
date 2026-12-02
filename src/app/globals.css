@@ -578,6 +578,18 @@ h1 {
 .section-heading .eyebrow {
   font-size: 10px;
 }
+.album-shelf {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(145px, 18vw, 202px);
+  gap: 8px;
+  overflow-x: auto;
+  padding-block: 4px;
+  scroll-snap-type: x proximity;
+}
+.album-shelf > article {
+  scroll-snap-align: start;
+}
 .collection-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1805,6 +1817,25 @@ h1 {
   display: grid;
   gap: 8px;
   margin-bottom: 12px;
+  font-size: 13px;
+}
+.track-preview {
+  display: inline-block;
+  min-height: 32px;
+  padding: 4px 6px;
+  font-size: 12px;
+  color: var(--action);
+}
+.playback-alternatives {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+.playback-alternatives label,
+.playback-alternatives input {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
   font-size: 13px;
 }
 .youtube-panel a {

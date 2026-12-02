@@ -25,6 +25,7 @@ export function PlayerBar() {
     currentTrack,
     status,
     error,
+    playbackNotice,
     currentTime,
     duration,
     volume,
@@ -89,6 +90,7 @@ export function PlayerBar() {
             {error && (
               <span className="player-error-label">Pemutaran bermasalah. Coba putar lagi.</span>
             )}
+            {playbackNotice && <small role="status">{playbackNotice}</small>}
           </div>
           {currentTrack && (
             <a

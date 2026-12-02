@@ -1,5 +1,19 @@
 export type RepeatMode = "off" | "all" | "one";
 
+export function nextAvailableIndex(
+  queue: ReadonlyArray<{ id: string }>,
+  index: number,
+  blocked: ReadonlySet<string>,
+  wrap: boolean,
+) {
+  const limit = wrap ? queue.length : queue.length - index;
+  for (let step = 1; step < limit; step++) {
+    const candidate = (index + step) % queue.length;
+    if (!blocked.has(queue[candidate].id)) return candidate;
+  }
+  return null;
+}
+
 export function nextQueueIndex(
   length: number,
   index: number,

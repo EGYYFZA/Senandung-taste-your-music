@@ -10,7 +10,7 @@ export function CollectionCard({
 }: {
   collection: MusicCollection;
   kind?: "playlist" | "album";
-  tracks: Track[];
+  tracks?: Track[];
 }) {
   return (
     <article className="collection-card">
@@ -22,7 +22,7 @@ export function CollectionCard({
             imageUrl={collection.artworkUrl}
           />
         </Link>
-        <PlayButton tracks={tracks} compact label={`Putar ${collection.title}`} />
+        {tracks && <PlayButton tracks={tracks} compact label={`Putar ${collection.title}`} />}
       </div>
       <h3>
         <Link href={`/${kind}/${collection.id}`}>{collection.title}</Link>

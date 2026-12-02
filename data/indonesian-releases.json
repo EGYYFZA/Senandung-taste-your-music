@@ -1,149 +1,422 @@
 [
-    {
-        "code":  "yesno122",
-        "artist":  "Mother Bank",
-        "album":  "Suara Ibu Peduli",
-        "released":  "2026-10-10",
-        "cover":  "https://yesnowave.com/wp-content/uploads/Mother-Bank-Suara-Ibu-Peduli.png",
-        "tracks":  [
-                       {
-                           "file":  "01 Perempuan Mangrove.mp3",
-                           "title":  "Perempuan Mangrove",
-                           "seconds":  374
-                       },
-                       {
-                           "file":  "02 Gapoktanhut Wukirsari.mp3",
-                           "title":  "Gapoktanhut Wukirsari",
-                           "seconds":  284
-                       },
-                       {
-                           "file":  "03 Kenduri Suara Ibu Indonesia.mp3",
-                           "title":  "Keduri Suara Ibu Indonesia",
-                           "seconds":  244
-                       },
-                       {
-                           "file":  "04 Badudingpak.mp3",
-                           "title":  "Badudingpak",
-                           "seconds":  264
-                       },
-                       {
-                           "file":  "05 Suara Ibu Peduli.mp3",
-                           "title":  "Suara Ibu Peduli",
-                           "seconds":  167
-                       }
-                   ]
-    },
-    {
-        "code":  "yesno118",
-        "artist":  "Raja Kirik",
-        "album":  "Sengkala",
-        "released":  "2026-02-14",
-        "cover":  "https://yesnowave.com/wp-content/uploads/RAJA-KIRIK-SENGKALA.jpg",
-        "tracks":  [
-                       {
-                           "file":  "01. Quantum Dreamers. A prophecy from the Scorched Earth.mp3",
-                           "title":  "Quantum Dreamers. A prophecy from the Scorched Earth",
-                           "seconds":  265
-                       },
-                       {
-                           "file":  "02. Kala Sengkala.mp3",
-                           "title":  "Kala Sengkala",
-                           "seconds":  224
-                       },
-                       {
-                           "file":  "03. Barisan Wong Kalah.mp3",
-                           "title":  "Barisan Wong Kalah",
-                           "seconds":  408
-                       },
-                       {
-                           "file":  "04. Tangis Bumi.mp3",
-                           "title":  "Tangis Bumi",
-                           "seconds":  258
-                       },
-                       {
-                           "file":  "05. Getih Pambrontak.mp3",
-                           "title":  "Getih Pambrontak",
-                           "seconds":  357
-                       },
-                       {
-                           "file":  "06. The Phantom of Kris.mp3",
-                           "title":  "The Phantom of Kris",
-                           "seconds":  211
-                       },
-                       {
-                           "file":  "07. Legal - Mass Murder.mp3",
-                           "title":  "Legal-Mass Murder",
-                           "seconds":  348
-                       },
-                       {
-                           "file":  "08. Cultuurstelsel.mp3",
-                           "title":  "Cultuurstelsel",
-                           "seconds":  380
-                       },
-                       {
-                           "file":  "09, Gunung. Into the Fold of Southern Mountain.mp3",
-                           "title":  "Gunung. Into the Fold of Southern Mountain",
-                           "seconds":  381
-                       },
-                       {
-                           "file":  "10. Stone Crusher.mp3",
-                           "title":  "Stone Crusher",
-                           "seconds":  300
-                       },
-                       {
-                           "file":  "11. Bubrah. Garden of Ash.mp3",
-                           "title":  "Bubrah. Garden of Ash",
-                           "seconds":  344
-                       },
-                       {
-                           "file":  "12. Digdaya.mp3",
-                           "title":  "Digdaya",
-                           "seconds":  105
-                       }
-                   ]
-    },
-    {
-        "code":  "yesno120",
-        "artist":  "Rani Jambak",
-        "album":  "LARA(NGAN)",
-        "released":  "2025-08-10",
-        "cover":  "https://yesnowave.com/wp-content/uploads/Rani_Jambak_-_Larangan.jpg",
-        "tracks":  [
-                       {
-                           "file":  "1. Pedogenesis.mp3",
-                           "title":  "Pedogenesis",
-                           "seconds":  304
-                       },
-                       {
-                           "file":  "2. Mikroseisme.mp3",
-                           "title":  "Mikroseisme",
-                           "seconds":  299
-                       },
-                       {
-                           "file":  "3. Regang.mp3",
-                           "title":  "Regang",
-                           "seconds":  488
-                       },
-                       {
-                           "file":  "4. Saseso.mp3",
-                           "title":  "Saseso",
-                           "seconds":  570
-                       },
-                       {
-                           "file":  "5. Abih Raso.mp3",
-                           "title":  "Abih Raso",
-                           "seconds":  216
-                       },
-                       {
-                           "file":  "6. Kun.mp3",
-                           "title":  "Kun",
-                           "seconds":  176
-                       },
-                       {
-                           "file":  "7. Utopia.mp3",
-                           "title":  "Utopia",
-                           "seconds":  274
-                       }
-                   ]
-    }
+  {
+    "code": "yesno122",
+    "artist": "Mother Bank",
+    "album": "Suara Ibu Peduli",
+    "released": "2026-10-10",
+    "cover": "https://yesnowave.com/wp-content/uploads/Mother-Bank-Suara-Ibu-Peduli.png",
+    "tracks": [
+      {
+        "file": "01 Perempuan Mangrove.mp3",
+        "title": "Perempuan Mangrove",
+        "seconds": 374
+      },
+      {
+        "file": "02 Gapoktanhut Wukirsari.mp3",
+        "title": "Gapoktanhut Wukirsari",
+        "seconds": 284
+      },
+      {
+        "file": "03 Kenduri Suara Ibu Indonesia.mp3",
+        "title": "Keduri Suara Ibu Indonesia",
+        "seconds": 244
+      },
+      {
+        "file": "04 Badudingpak.mp3",
+        "title": "Badudingpak",
+        "seconds": 264
+      },
+      {
+        "file": "05 Suara Ibu Peduli.mp3",
+        "title": "Suara Ibu Peduli",
+        "seconds": 167
+      }
+    ],
+    "license": "https://creativecommons.org/licenses/by-nc/4.0/"
+  },
+  {
+    "code": "yesno118",
+    "artist": "Raja Kirik",
+    "album": "Sengkala",
+    "released": "2026-02-14",
+    "cover": "https://yesnowave.com/wp-content/uploads/RAJA-KIRIK-SENGKALA.jpg",
+    "tracks": [
+      {
+        "file": "01. Quantum Dreamers. A prophecy from the Scorched Earth.mp3",
+        "title": "Quantum Dreamers. A prophecy from the Scorched Earth",
+        "seconds": 265
+      },
+      {
+        "file": "02. Kala Sengkala.mp3",
+        "title": "Kala Sengkala",
+        "seconds": 224
+      },
+      {
+        "file": "03. Barisan Wong Kalah.mp3",
+        "title": "Barisan Wong Kalah",
+        "seconds": 408
+      },
+      {
+        "file": "04. Tangis Bumi.mp3",
+        "title": "Tangis Bumi",
+        "seconds": 258
+      },
+      {
+        "file": "05. Getih Pambrontak.mp3",
+        "title": "Getih Pambrontak",
+        "seconds": 357
+      },
+      {
+        "file": "06. The Phantom of Kris.mp3",
+        "title": "The Phantom of Kris",
+        "seconds": 211
+      },
+      {
+        "file": "07. Legal - Mass Murder.mp3",
+        "title": "Legal-Mass Murder",
+        "seconds": 348
+      },
+      {
+        "file": "08. Cultuurstelsel.mp3",
+        "title": "Cultuurstelsel",
+        "seconds": 380
+      },
+      {
+        "file": "09, Gunung. Into the Fold of Southern Mountain.mp3",
+        "title": "Gunung. Into the Fold of Southern Mountain",
+        "seconds": 381
+      },
+      {
+        "file": "10. Stone Crusher.mp3",
+        "title": "Stone Crusher",
+        "seconds": 300
+      },
+      {
+        "file": "11. Bubrah. Garden of Ash.mp3",
+        "title": "Bubrah. Garden of Ash",
+        "seconds": 344
+      },
+      {
+        "file": "12. Digdaya.mp3",
+        "title": "Digdaya",
+        "seconds": 105
+      }
+    ],
+    "license": "https://creativecommons.org/licenses/by-nc/4.0/"
+  },
+  {
+    "code": "yesno120",
+    "artist": "Rani Jambak",
+    "album": "LARA(NGAN)",
+    "released": "2025-08-10",
+    "cover": "https://yesnowave.com/wp-content/uploads/Rani_Jambak_-_Larangan.jpg",
+    "tracks": [
+      {
+        "file": "1. Pedogenesis.mp3",
+        "title": "Pedogenesis",
+        "seconds": 304
+      },
+      {
+        "file": "2. Mikroseisme.mp3",
+        "title": "Mikroseisme",
+        "seconds": 299
+      },
+      {
+        "file": "3. Regang.mp3",
+        "title": "Regang",
+        "seconds": 488
+      },
+      {
+        "file": "4. Saseso.mp3",
+        "title": "Saseso",
+        "seconds": 570
+      },
+      {
+        "file": "5. Abih Raso.mp3",
+        "title": "Abih Raso",
+        "seconds": 216
+      },
+      {
+        "file": "6. Kun.mp3",
+        "title": "Kun",
+        "seconds": 176
+      },
+      {
+        "file": "7. Utopia.mp3",
+        "title": "Utopia",
+        "seconds": 274
+      }
+    ],
+    "license": "https://creativecommons.org/licenses/by-nc/4.0/"
+  },
+  {
+    "code": "yesno121",
+    "artist": "Gumatat Gumitit Gospell",
+    "album": "Majemuk Batan",
+    "released": "2026-09-09",
+    "cover": "https://yesnowave.com/wp-content/uploads/Gumatat-Gumitit-Gospell-Majemuk-Batan.jpg",
+    "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "tracks": [
+      {
+        "file": "01. Aputus.mp3",
+        "title": "Aputus",
+        "seconds": 405
+      },
+      {
+        "file": "02. Ampua I.mp3",
+        "title": "Ampua I",
+        "seconds": 28
+      },
+      {
+        "file": "03. Flat Back Tire.mp3",
+        "title": "Flat Back Tire",
+        "seconds": 258
+      },
+      {
+        "file": "04. Hiper.mp3",
+        "title": "Hiper",
+        "seconds": 179
+      },
+      {
+        "file": "05. Çenggol (ft.Kyra Malika).mp3",
+        "title": "Çenggol (ft.Kyra Malika)",
+        "seconds": 330
+      },
+      {
+        "file": "06. Lud.mp3",
+        "title": "Lud",
+        "seconds": 42
+      },
+      {
+        "file": "07. Pekak.mp3",
+        "title": "Pekak",
+        "seconds": 217
+      },
+      {
+        "file": "08. Intisurga (ft.Kyla Callista).mp3",
+        "title": "Intisurga (ft.Kyla Callista)",
+        "seconds": 211
+      },
+      {
+        "file": "09. Lagigu.mp3",
+        "title": "Lagigu",
+        "seconds": 689
+      },
+      {
+        "file": "10. Ampua II.mp3",
+        "title": "Ampua II",
+        "seconds": 180
+      },
+      {
+        "file": "11. Foniks.mp3",
+        "title": "Foniks",
+        "seconds": 275
+      },
+      {
+        "file": "12. Nyala Biru.mp3",
+        "title": "Nyala Biru",
+        "seconds": 230
+      },
+      {
+        "file": "13. Jelang.mp3",
+        "title": "Jelang",
+        "seconds": 150
+      },
+      {
+        "file": "14. Jangan Perlakukan Aku Seperti Masa Lalumu.mp3",
+        "title": "Jangan Perlakukan Aku Seperti Masa Lalumu",
+        "seconds": 201
+      }
+    ]
+  },
+  {
+    "code": "yesno119",
+    "artist": "Lucy Freia",
+    "album": "The Time That Went",
+    "released": "2026-04-21",
+    "cover": "https://yesnowave.com/wp-content/uploads/Lucy-Freia-The-Time-That-Went.jpg",
+    "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "tracks": [
+      {
+        "file": "01 the daydream persist.mp3",
+        "title": "the daydream persist",
+        "seconds": 533
+      },
+      {
+        "file": "02 disruptive nostalgia.mp3",
+        "title": "disruptive nostalgia",
+        "seconds": 629
+      },
+      {
+        "file": "03 memory rewritten.mp3",
+        "title": "memory rewritten",
+        "seconds": 558
+      },
+      {
+        "file": "04 i persist.mp3",
+        "title": "i persist",
+        "seconds": 476
+      }
+    ]
+  },
+  {
+    "code": "yesno117",
+    "artist": "Sandikala Ensemble",
+    "album": "Epitaph",
+    "released": "2025-07-07",
+    "cover": "https://yesnowave.com/wp-content/uploads/YESNO-117-Sandikala-Ensemble-Epitaph.jpg",
+    "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "tracks": [
+      {
+        "file": "1. Epitaph (b. 1-88).mp3",
+        "title": "Epitaph (b. 1-88)",
+        "seconds": 327
+      },
+      {
+        "file": "2. Epitaph (b. 89-123).mp3",
+        "title": "Epitaph (b. 89-123)",
+        "seconds": 158
+      },
+      {
+        "file": "3. Epitaph (b. 124-188).mp3",
+        "title": "Epitaph (b. 124-188)",
+        "seconds": 274
+      },
+      {
+        "file": "4. Epitaph (b. 189-299).mp3",
+        "title": "Epitaph (b. 189-299)",
+        "seconds": 221
+      }
+    ]
+  },
+  {
+    "code": "yesno116",
+    "artist": "Mahamboro",
+    "album": "7 Jazz Pop Greats",
+    "released": "2025-06-06",
+    "cover": "https://yesnowave.com/wp-content/uploads/YESNO-116-Mahamboro-7-Jazz-Pop-Greats.jpg",
+    "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "tracks": [
+      {
+        "file": "01 - Mahamboro - What a Wonderfull War.mp3",
+        "title": "What a Wonderfull War",
+        "seconds": 297
+      },
+      {
+        "file": "02 - Mahamboro - Can_t Help Falling in Grave.mp3",
+        "title": "Can't Help Falling in Grave",
+        "seconds": 362
+      },
+      {
+        "file": "03 - Mahamboro - Moon Creeper.mp3",
+        "title": "Moon Creeper",
+        "seconds": 322
+      },
+      {
+        "file": "04 - Mahamboro - Fry Me to the Moon.mp3",
+        "title": "Fry Me to the Moon",
+        "seconds": 331
+      },
+      {
+        "file": "05 - Mahamboro - Ungained Melody.mp3",
+        "title": "Ungained Melody",
+        "seconds": 493
+      },
+      {
+        "file": "06 - Mahamboro - Gloomy Doomsday.mp3",
+        "title": "Gloomy Doomsday",
+        "seconds": 497
+      },
+      {
+        "file": "07 - Mahamboro - Failing Me Softly.mp3",
+        "title": "Failing Me Softly",
+        "seconds": 481
+      }
+    ]
+  },
+  {
+    "code": "yesno114",
+    "artist": "Rani Jambak",
+    "album": "Vibra Genetika",
+    "released": "2025-03-29",
+    "cover": "https://yesnowave.com/wp-content/uploads/YESNO-114-Rani-Jambak-VIBRA-GENETIKA.jpg",
+    "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "tracks": [
+      {
+        "file": "1. Suara Minangkabau - Dare (Extended).mp3",
+        "title": "Suara Minangkabau - Dare (Extended)",
+        "seconds": 232
+      },
+      {
+        "file": "2. Orang Piaman.mp3",
+        "title": "Orang Piaman",
+        "seconds": 317
+      },
+      {
+        "file": "3. Joget Sumatera.mp3",
+        "title": "Joget Sumatera",
+        "seconds": 283
+      },
+      {
+        "file": "4. As I Stand in Fire.mp3",
+        "title": "As I Stand in Fire",
+        "seconds": 312
+      },
+      {
+        "file": "5. Merantau.mp3",
+        "title": "Merantau",
+        "seconds": 715
+      },
+      {
+        "file": "6. Kembang Mengembang.mp3",
+        "title": "Kembang Mengembang",
+        "seconds": 480
+      },
+      {
+        "file": "7. Parade Waktu.mp3",
+        "title": "Parade Waktu",
+        "seconds": 296
+      }
+    ]
+  },
+  {
+    "code": "yesno105",
+    "artist": "Mother Bank",
+    "album": "Tanggung Renteng",
+    "released": "2023-06-19",
+    "cover": "https://yesnowave.com/wp-content/uploads/2023/06/album_art_yesno105.jpg",
+    "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "tracks": [
+      {
+        "file": "01. Motherbank - Wakare.mp3",
+        "title": "Wakare",
+        "seconds": 181
+      },
+      {
+        "file": "02. Motherbank - Menanam.mp3",
+        "title": "Menanam",
+        "seconds": 150
+      },
+      {
+        "file": "03. Motherbank - Jalan Jalan.mp3",
+        "title": "Jalan-Jalan",
+        "seconds": 126
+      },
+      {
+        "file": "04. Motherbank - Pabrik.mp3",
+        "title": "Pabrik",
+        "seconds": 201
+      },
+      {
+        "file": "05. Motherbank - Bubaran Sunrise.mp3",
+        "title": "Bubaran Sunrise",
+        "seconds": 269
+      },
+      {
+        "file": "06. Motherbank - Jor Bae.mp3",
+        "title": "Jor Bae",
+        "seconds": 200
+      }
+    ]
+  }
 ]

@@ -1,4 +1,5 @@
-﻿import type { Catalog } from "@/features/catalog/types";
+﻿import { ArtistCollections } from "@/features/catalog/artist-collections";
+import type { Catalog } from "@/features/catalog/types";
 import { PersonalLibrary } from "./personal-library";
 
 export function LibraryPreview({ catalog }: { catalog: Catalog }) {
@@ -14,6 +15,7 @@ export function LibraryPreview({ catalog }: { catalog: Catalog }) {
         </div>
       </div>
       <PersonalLibrary tracks={catalog.tracks} />
+      <ArtistCollections collections={catalog.playlists} />
     </>
   );
 }

@@ -1,5 +1,7 @@
 ﻿import type { Metadata } from "next";
 import Form from "next/form";
+import { getCatalog } from "@/features/catalog/catalog.server";
+import { searchCatalog } from "@/features/catalog/catalog-utils";
 import { MusicCatalog } from "@/features/catalog/music-catalog";
 
 export const metadata: Metadata = { title: "Cari musik Indonesia" };
@@ -46,7 +48,15 @@ export default async function SearchPage({
           Gunakan satu pencarian maksimal 100 karakter dan sumber yang tersedia.
         </p>
       ) : (
-        <MusicCatalog key={query} query={query} />
+        <MusicCatalog
+          key={query}
+          query={query}
+          artistTracks={
+            query && params.provider !== "yesnowave"
+              ? searchCatalog(query, getCatalog()).tracks
+              : []
+          }
+        />
       )}
     </>
   );

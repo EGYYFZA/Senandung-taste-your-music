@@ -14,7 +14,7 @@ export default function CreditsPage() {
         <p>
           Rilisan audio bersumber dari Yes No Wave Music. Setiap lagu mencantumkan artis, tautan
           rilis asli dan lisensi. Rekaman diputar dari alamat audio yang diterbitkan label. Materi
-          berlisensi CC BY-NC digunakan untuk pemutaran nonkomersial.
+          diputar untuk penggunaan nonkomersial sesuai lisensi masing-masing rilis.
         </p>
         <a
           className="text-link"
@@ -31,7 +31,9 @@ export default function CreditsPage() {
           Pencarian berlangsung di katalog Senandung. Saat sampul atau audio dimuat, browser
           terhubung ke penyedia media yang dapat menerima alamat IP dan informasi perangkat.
           Playlist dan lagu tersimpan pada browser ini. Saat kamu memilih cuplikan, Senandung memuat
-          pemutar resmi Apple Music. Lagu dari tautan YouTube memakai pemutar resmi YouTube.
+          pemutar resmi Apple Music. Lagu dari tautan YouTube memakai pemutar resmi YouTube. Kamu
+          juga dapat memilih file audio sendiri untuk satu lagu. Browser memutarnya langsung dari
+          perangkat selama tab ini terbuka. Memuat ulang halaman melepaskan file tersebut.
         </p>
       </section>
       <section className="design-panel">

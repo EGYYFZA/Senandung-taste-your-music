@@ -1,12 +1,16 @@
 import Link from "next/link";
 import { Artwork } from "@/components/ui/artwork";
+import { ArtistCollections } from "@/features/catalog/artist-collections";
+import { getCatalog } from "@/features/catalog/catalog.server";
+import { CollectionCard } from "@/features/catalog/collection-card";
 import { IndonesiaRising } from "@/features/catalog/indonesia-rising";
-import { searchIndonesianTracks } from "@/features/catalog/indonesian-releases";
+import { indonesianAlbums, searchIndonesianTracks } from "@/features/catalog/indonesian-releases";
 import { MusicCatalog } from "@/features/catalog/music-catalog";
 import { PlayButton } from "@/features/catalog/play-button";
 
 export default function HomePage() {
-  const album = searchIndonesianTracks("").filter((t) => t.providerId?.startsWith("yesno122-"));
+  const tracks = searchIndonesianTracks("");
+  const album = tracks.filter((track) => track.albumId === "yesno122");
   const featured = album[0];
   return (
     <>
@@ -30,6 +34,22 @@ export default function HomePage() {
           </div>
         </section>
       )}
+      <ArtistCollections collections={getCatalog().playlists} />
+      <section className="section-spaced" aria-labelledby="album-heading">
+        <div className="section-heading">
+          <h2 id="album-heading">Jelajahi album Indonesia</h2>
+        </div>
+        <div className="album-shelf">
+          {indonesianAlbums.map((collection) => (
+            <CollectionCard
+              key={collection.id}
+              collection={collection}
+              kind="album"
+              tracks={tracks.filter((track) => track.albumId === collection.id)}
+            />
+          ))}
+        </div>
+      </section>
       <MusicCatalog layout="shelf" />
       <IndonesiaRising />
     </>

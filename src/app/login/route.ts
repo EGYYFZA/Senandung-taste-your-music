@@ -12,7 +12,8 @@ import { loginScreen } from "./screen";
 const headers = { "Cache-Control": "private, no-store" };
 function destination(request: NextRequest) {
   const next = request.nextUrl.searchParams.get("next") ?? "/";
-  const allowed = /^\/(?:library|search|credits|design)?(?:\?[^#\\\s]*)?$/;
+  const allowed =
+    /^\/(?:library|search|credits|design|(?:album|playlist)\/[\w-]{1,64})?(?:\?[^#\\\s]*)?$/;
   return next.length <= 2048 && allowed.test(next) ? next : "/";
 }
 function screen(invalid = false) {

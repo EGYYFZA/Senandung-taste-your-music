@@ -1,12 +1,8 @@
 # Senandung — Taste Your Music
 
-Senandung adalah pemutar web untuk musik independen Indonesia. Mulai dari *Suara Ibu Peduli* karya Mother Bank, telusuri rekaman Raja Kirik dan Rani Jambak, atau susun playlist pribadi dari tautan lagu YouTube. Pemutar tetap aktif saat pendengar berpindah dari beranda ke koleksi.
+Senandung adalah pemutar web pribadi untuk lagu populer Indonesia. Dari beranda, kamu bisa memutar playlist sendiri, mendengarkan lagu yang disukai, atau menjelajahi lagu dalam koleksi Senandung yang masuk daftar favorit tahunan Apple Music Indonesia. Pemutar tetap aktif saat kamu berpindah halaman.
 
-**Website memerlukan login pemilik.** Tampilan beranda dapat dilihat di bawah ini. [Buka Senandung](https://senandung-taste-your-music.vercel.app)
-
-![Beranda Senandung dengan album Suara Ibu Peduli, rak rekaman Indonesia, koleksi di kiri, dan kontrol pemutar di bawah.](docs/images/beranda.png)
-
-*Sampul album dalam tangkapan layar berasal dari rilis Mother Bank di Yes No Wave Music.* [Suara Ibu Peduli](https://yesnowave.com/releases/yesno122/)
+**Website memerlukan login pemilik.** [Buka Senandung](https://senandung-taste-your-music.vercel.app)
 
 ## Mendengarkan di Senandung
 
@@ -18,7 +14,7 @@ Senandung adalah pemutar web untuk musik independen Indonesia. Mulai dari *Suara
 
 Playlist dan lagu yang disukai tersimpan di browser perangkat yang digunakan. Menghapus data situs juga menghapus koleksi pribadi pada perangkat tersebut.
 
-Koleksi MALIQ & D’Essentials, Hindia, dan Perunggu dapat disimpan sebagai playlist. Saat YouTube membatasi video dalam antrean, pemutar mencoba lagu berikutnya. Untuk lagu yang dipilih langsung, pendengar dapat memutar cuplikan Apple Music jika tersedia atau memilih file audio sendiri. File tersebut diputar di perangkat dan perlu dipilih lagi setelah halaman dimuat ulang.
+Kamu bisa menyimpan koleksi sebagai playlist dan memutarnya dari beranda. Saat YouTube membatasi video dalam antrean, pemutar mencoba lagu berikutnya. Untuk lagu yang dipilih langsung, kamu dapat memutar cuplikan Apple Music jika tersedia atau memilih file audio sendiri. File tersebut diputar di perangkat dan perlu dipilih lagi setelah halaman dimuat ulang.
 
 ## Menjalankan secara lokal
 

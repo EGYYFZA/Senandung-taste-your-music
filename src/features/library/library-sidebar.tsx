@@ -1,32 +1,10 @@
 "use client";
 import { ListMusic } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { emptyLibrary, LIBRARY_CHANGED, LIBRARY_KEY, readLibrary } from "./library-storage";
+import { useLibrary } from "./use-library";
 
 export function LibrarySidebar() {
-  const [library, setLibrary] = useState(emptyLibrary);
-  const [error, setError] = useState(false);
-  useEffect(() => {
-    const load = () => {
-      try {
-        setLibrary(readLibrary(localStorage));
-        setError(false);
-      } catch {
-        setError(true);
-      }
-    };
-    const changed = (event: StorageEvent) => {
-      if (event.key === LIBRARY_KEY || event.key === null) load();
-    };
-    load();
-    window.addEventListener("storage", changed);
-    window.addEventListener(LIBRARY_CHANGED, load);
-    return () => {
-      window.removeEventListener("storage", changed);
-      window.removeEventListener(LIBRARY_CHANGED, load);
-    };
-  }, []);
+  const { library, error } = useLibrary();
   return (
     <>
       <Link className="button button--secondary" href="/library#create-playlist">

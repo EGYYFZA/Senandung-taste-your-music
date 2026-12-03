@@ -14,10 +14,14 @@ export function TrackList({
   tracks,
   albums = [],
   layout = "list",
+  visibleCount,
+  ranks,
 }: {
   tracks: Track[];
   albums?: MusicCollection[];
   layout?: "list" | "shelf";
+  visibleCount?: number;
+  ranks?: ReadonlyMap<string, number>;
 }) {
   const { playTracks, currentTrack, status } = usePlayer();
   return (
@@ -31,13 +35,17 @@ export function TrackList({
         </span>
       </div>
       <ol>
-        {tracks.map((track, index) => {
+        {tracks.slice(0, visibleCount).map((track, index) => {
           const album = albums.find((item) => item.id === track.albumId);
           const active = currentTrack?.id === track.id;
           return (
             <li key={track.id} className={active ? "track-active" : undefined}>
               <span className="track-number" aria-hidden="true">
-                {active && status === "playing" ? <AudioLines size={16} /> : index + 1}
+                {active && status === "playing" ? (
+                  <AudioLines size={16} />
+                ) : (
+                  (ranks?.get(track.id) ?? index + 1)
+                )}
               </span>
               <button
                 className="track-title"

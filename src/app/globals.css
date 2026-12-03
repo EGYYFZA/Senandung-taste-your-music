@@ -900,7 +900,8 @@ h1 {
   margin: 16px 0;
 }
 .save-dialog input,
-.save-dialog select {
+.save-dialog select,
+#home-playlist {
   width: 100%;
   min-height: 44px;
   background: var(--elevated);
@@ -2198,6 +2199,7 @@ h1 {
   box-shadow: var(--shadow-card);
 }
 .hero-info h1 {
+  overflow-wrap: anywhere;
   font-size: clamp(2.2rem, 5vw, 5.2rem);
   line-height: 0.99;
   letter-spacing: -0.065em;
@@ -2210,6 +2212,14 @@ h1 {
 .hero-info .hero-kicker {
   font-size: 0.8rem;
   font-weight: 700;
+}
+.hero-info {
+  min-width: 0;
+}
+#home-playlist {
+  display: block;
+  width: min(100%, 22rem);
+  margin-top: 4px;
 }
 .hero-actions {
   display: flex;

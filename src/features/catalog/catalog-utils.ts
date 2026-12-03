@@ -9,12 +9,15 @@ export function tracksForCollection(collection: MusicCollection, tracks: Track[]
 
 export function searchCatalog(query: string, catalog: Catalog) {
   const term = query.trim().toLocaleLowerCase("id-ID");
+  const artistTerm = term.replaceAll(" ", "");
   return {
     albums: catalog.albums.filter((album) =>
       `${album.title} ${album.description} ${album.mood}`.toLocaleLowerCase("id-ID").includes(term),
     ),
-    tracks: catalog.tracks.filter((track) =>
-      `${track.title} ${track.artist} ${track.mood}`.toLocaleLowerCase("id-ID").includes(term),
+    tracks: catalog.tracks.filter(
+      (track) =>
+        `${track.title} ${track.artist} ${track.mood}`.toLocaleLowerCase("id-ID").includes(term) ||
+        track.artist.toLocaleLowerCase("id-ID").replaceAll(" ", "") === artistTerm,
     ),
   };
 }
